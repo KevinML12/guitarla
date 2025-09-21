@@ -1,6 +1,13 @@
-export default function Header({ carrito, incrementarCantidad, decrementarCantidad, eliminarProducto, vaciarCarrito }) {
-  const total = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0)
-
+export default function Header({
+  carrito,
+  total,
+  cartCount,
+  cartBump,
+  incrementarCantidad,
+  decrementarCantidad,
+  eliminarProducto,
+  vaciarCarrito
+}) {
   return (
     <header className="py-5 header">
       <div className="container-xl">
@@ -14,13 +21,18 @@ export default function Header({ carrito, incrementarCantidad, decrementarCantid
               />
             </a>
           </div>
-          <nav className="col-md-6 a mt-5 d-flex align-items-start justify-content-end">
-            <div className="carrito">
+
+          <nav className="col-md-6 mt-5 d-flex align-items-start justify-content-end">
+            {/* contenedor del carrito con bump */}
+            <div className={`carrito ${cartBump ? 'bump' : ''}`}>
               <img
                 className="img-fluid"
                 src="/img/carrito.png"
                 alt="imagen carrito"
               />
+
+              {/* badge con cantidad de TIPOS */}
+              {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
 
               <div id="carrito" className="bg-white p-3">
                 {carrito.length === 0 ? (
